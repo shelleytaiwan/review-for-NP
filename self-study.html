@@ -28,6 +28,17 @@ h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(24px,3.4vw,
 table{border-collapse:collapse;margin:12px 0;font-size:clamp(17px,2vw,20px)}
 td{border:1px solid var(--line);padding:10px 16px;line-height:1.7}
 .hl{color:var(--hl);font-weight:700}
+.lang{display:flex;gap:0;justify-content:center;margin:22px 0 0}
+.lang button{padding:10px 26px;background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.lang button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toc{margin-top:clamp(34px,7vh,72px);display:grid;gap:14px}
+.toc button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px;color:var(--ink);font:inherit;cursor:pointer}
+.toc button:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink);border-color:var(--ink)}
+.toc .t{display:block;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,3vw,30px);margin-bottom:10px}
+.toc .d{display:block;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.7}
+.tocback{display:none;margin-top:clamp(26px,4.5vh,44px);padding:12px 20px;background:var(--bg);border:1px solid var(--line);border-radius:2px;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.tocback:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 var(--ink)}
+section{display:none}
 footer{text-align:center;padding:24px 24px 48px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
 @media(max-width:640px){main{padding:72px 16px 48px}.back{top:12px;left:12px;padding:8px 12px;font-size:15px}.card{padding:20px}}
 </style>
@@ -36,9 +47,16 @@ footer{text-align:center;padding:24px 24px 48px;font-size:12px;letter-spacing:.0
 <a class="back" href="https://shelleytaiwan.github.io/review-for-NP/">← 返回主頁</a>
 <main>
 <h1>自主學習</h1>
-<p class="lead">課後自己練習用的參考資料，會陸續增加。</p>
+<div class="lang" role="group" aria-label="繁體簡體">
+<button id="btnT" class="on" onclick="setLang('t')">繁體</button><button id="btnS" onclick="setLang('s')">简体</button>
+</div>
+<nav class="toc" id="toc">
+<button onclick="openSec('sec1')"><span class="t">一、看口型練發音</span><span class="d">發音影片・口型練習</span></button>
+<button onclick="openSec('sec2')"><span class="t">二、用手機和電腦輸入中文</span><span class="d">中文輸入參考</span></button>
+</nav>
+<button class="tocback" id="tocback" onclick="showToc()">← 返回目錄</button>
 
-<section>
+<section id="sec1">
 <h2>一、看口型練發音</h2>
 <div class="card">
 <h3>【シンプル版】ウェブカメラで学ぶ『中国語発音入門』</h3>
@@ -67,7 +85,7 @@ footer{text-align:center;padding:24px 24px 48px;font-size:12px;letter-spacing:.0
 </div>
 </section>
 
-<section>
+<section id="sec2">
 <h2>二、用手機和電腦輸入中文</h2>
 <div class="card">
 <h3>スマホとパソコンで中国語入力をするには？</h3>
@@ -98,5 +116,41 @@ footer{text-align:center;padding:24px 24px 48px;font-size:12px;letter-spacing:.0
 </section>
 </main>
 <footer>Shelleytaiwan 製作 · 2027 · 請勿商用</footer>
+<script>
+const SIMP={
+"自主學習｜派遣前台灣華語研修":"自主学习｜派遣前台湾华语研修",
+"← 返回主頁":"← 返回主页","自主學習":"自主学习","繁體":"繁體","← 返回目錄":"← 返回目录",
+"一、看口型練發音":"一、看口型练发音","二、用手機和電腦輸入中文":"二、用手机和电脑输入中文",
+"發音影片・口型練習":"发音影片・口型练习","中文輸入參考":"中文输入参考",
+"大阪大學 世界言語研究センター":"大阪大学 世界言语研究中心",
+"看母語者發母音、子音時的口型影片，點母音／子音表就播放。":"看母语者发母音、子音时的口型影片，点母音／子音表就播放。",
+"有正面與側面兩種角度；先播放女性影片，也可切換成男性。":"有正面与侧面两种角度；先播放女性影片，也可切换成男性。",
+"網路教材，隨時可看，手機也可以。":"网络教材，随时可看，手机也可以。",
+"準備手鏡，照著自己發音的樣子，和影片比較；或用電腦看影片、用手機自拍自己的發音來對照。":"准备手镜，照着自己发音的样子，和影片比较；或用电脑看影片、用手机自拍自己的发音来对照。",
+"開啟教材":"开启教材","邊聽發音、邊確認口型，也有練習題。":"边听发音、边确认口型，也有练习题。",
+"教材網站：":"教材网站：","／授權：":"／授权：",
+"手機":"手机","連結":"链接","拼音輸入時，拼法和手寫不同之處":"拼音输入时，拼法和手写不同之处",
+"兒化（詞尾的「儿」）":"儿化（词尾的「儿」）","手寫：":"手写：","拼音輸入：":"拼音输入：","例：这儿 zhèr → 輸入 zheer":"例：这儿 zhèr → 输入 zheer",
+"ü 的輸入":"ü 的输入","（鍵盤上沒有 ü，用 v 代替）":"（键盘上没有 ü，用 v 代替）","例：旅游 lǚyóu → 輸入 lvyou":"例：旅游 lǚyóu → 输入 lvyou",
+"※ 拼音輸入時，「儿」無論在哪裡都輸入 er，以免被當成下一個音節的開頭。":"※ 拼音输入时，「儿」无论在哪里都输入 er，以免被当成下一个音节的开头。",
+"パソコン（電腦）":"パソコン（电脑）",
+"以法語為例，圖解 Windows 與 Mac 設定日語、英語以外外語輸入的方法，可下載 PowerPoint；語言不同，基本操作相同。":"以法语为例，图解 Windows 与 Mac 设定日语、英语以外外语输入的方法，可下载 PowerPoint；语言不同，基本操作相同。",
+"Shelleytaiwan 製作 · 2027 · 請勿商用":"Shelleytaiwan 制作 · 2027 · 请勿商用"
+};
+const nodes=[];
+function collect(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);}}
+collect();
+const origTitle=document.title;
+function setLang(l){
+ document.getElementById('btnT').classList.toggle('on',l==='t');
+ document.getElementById('btnS').classList.toggle('on',l==='s');
+ document.documentElement.lang=l==='t'?'zh-Hant':'zh-Hans';
+ document.title=l==='t'?origTitle:(SIMP[origTitle]||origTitle);
+ const keys=Object.keys(SIMP).sort((a,b)=>b.length-a.length);
+ for(const [n,orig] of nodes){let v=orig;if(l==='s'){for(const k of keys)v=v.split(k).join(SIMP[k]);}n.nodeValue=v;}
+}
+function openSec(id){document.getElementById('toc').style.display='none';document.querySelectorAll('section').forEach(x=>x.style.display=x.id===id?'block':'none');document.getElementById('tocback').style.display='inline-block';window.scrollTo(0,0);}
+function showToc(){document.getElementById('toc').style.display='grid';document.querySelectorAll('section').forEach(x=>x.style.display='none');document.getElementById('tocback').style.display='none';window.scrollTo(0,0);}
+</script>
 </body>
 </html>
